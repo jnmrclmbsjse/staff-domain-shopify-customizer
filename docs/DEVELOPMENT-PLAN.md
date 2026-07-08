@@ -47,32 +47,47 @@ custom element.
   false positive — it is rendered by the section). JSON of `product.json` and the section
   schema validated independently.
 
-### Phase 4 — Metafields (Admin, user-guided) ⏳ IN PROGRESS
-- [ ] Create product metafield definitions (namespace `custom`): `material`, `dimensions`,
+### Phase 4 — Metafields (Admin, user-guided) ✅ DONE
+- [x] Create product metafield definitions (namespace `custom`): `material`, `dimensions`,
       `weight` (single-line text), `care_instructions` (multi-line text), `warranty`
       (single-line text)
-- [ ] Set sample values on 1–2 test products
+- [x] Set sample values on test products (`the-collection-snowboard-liquid`,
+      `the-collection-snowboard-oxygen`)
 - **Reference:** exact keys, types, and sample values are documented in
   [`docs/METAFIELDS.md`](METAFIELDS.md).
-- **Done when:** a test product has metafield values and the section renders them.
+- **Done when:** a test product has metafield values and the section renders them. ✅
 
-### Phase 5 — Verify end-to-end ⬜ TODO
-- [ ] Product page shows heading + tabs with correct metafield data
-- [ ] Tab switching works via click and keyboard (Arrow/Home/End); ARIA updates
-- [ ] Theme Editor: heading, tab labels, show-icons, color scheme, padding all update live;
+### Phase 5 — Verify end-to-end ✅ DONE
+- [x] Product page shows heading + tabs with correct metafield data
+- [x] Tab switching works via click and keyboard (Arrow/Home/End); ARIA updates
+- [x] Theme Editor: heading, tab labels, show-icons, color scheme, padding all update live;
       section offered only on product templates
-- [ ] Blank-metafield product → empty rows/tabs omitted cleanly
-- **Done when:** all the above pass.
+- [x] Blank-metafield product → empty rows/tabs omitted cleanly
+- **Done when:** all the above pass. ✅ (confirmed by user)
 
-### Phase 6 — Finalize ⬜ TODO
-- [ ] Update `README.md` with run instructions + preview link
-- [ ] Push unpublished theme (`shopify theme push --unpublished`) → grab shareable preview
-      link
-- [ ] Git commit the theme + docs
-- **Done when:** repo committed and a shareable preview link exists.
+### Phase 6 — Finalize ✅ DONE (pending PR merge)
+- [x] Update `README.md` with solution overview, relevant files, run instructions, and
+      preview link + password
+- [x] Push unpublished theme "Product Specifications Demo" (#187927724075) for the preview
+- [x] Finalize docs (this file)
+- **Done when:** repo committed and a preview link exists. ✅
+- **Note:** the `theme share` link did not bypass the dev-store password, so the README
+  documents the preview URL + storefront password instead (user's choice).
 
 ## Changelog
 _(newest first)_
+
+### 2026-07-09 — Phases 4–6: metafields, verification, finalize
+- Phase 4: created the five `custom.*` product metafield definitions (text types) and set
+  sample values on `the-collection-snowboard-liquid` and `the-collection-snowboard-oxygen`;
+  documented in `docs/METAFIELDS.md`.
+- Phase 5: verified end-to-end — data renders in all tabs, mouse + keyboard tab switching,
+  Theme Editor settings update live, section limited to product templates, empty
+  rows/tabs omitted, responsive layout. All confirmed by the user.
+- Phase 6: pushed unpublished preview theme "Product Specifications Demo" (#187927724075);
+  updated `README.md` with a solution overview, requirement mapping, relevant files, run
+  instructions, and the preview link + store password. Note: the CLI `theme share` link did
+  not bypass the dev-store password (verified), so the README documents the URL + password.
 
 ### 2026-07-09 — Phase 3: build the Product specifications section
 - Added `sections/product-specifications.liquid`: tabbed (Specifications / Care / Warranty)
