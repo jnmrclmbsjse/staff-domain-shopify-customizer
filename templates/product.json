@@ -93,10 +93,24 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "product-specifications": {
+      "type": "product-specifications",
+      "settings": {
+        "heading": "Specifications & Care",
+        "specs_label": "Specifications",
+        "care_label": "Care",
+        "warranty_label": "Warranty",
+        "show_icons": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     }
   },
   "order": [
     "main",
+    "product-specifications",
     "disclosures",
     "related-products"
   ]
