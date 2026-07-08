@@ -28,7 +28,7 @@ custom element.
 ### Phase 2 — Documentation scaffolding ⏳ IN PROGRESS
 - [x] Create `CLAUDE.md` (durable project context)
 - [x] Create `docs/DEVELOPMENT-PLAN.md` (this file)
-- [ ] User review of both docs
+- [x] User review of both docs
 - **Done when:** both docs exist and the user confirms they're accurate.
 
 ### Phase 3 — Build the section files ✅ DONE (pending PR merge)
