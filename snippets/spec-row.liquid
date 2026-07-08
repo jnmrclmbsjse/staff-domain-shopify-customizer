@@ -1,0 +1,21 @@
+{%- comment -%}
+  Renders a single specification row (label + value) as a <dt>/<dd> pair.
+
+  Outputs nothing when the value is blank, so callers can pass optional metafields freely and
+  empty rows disappear gracefully. Must be used inside a <dl> element.
+
+  Accepts:
+  - label: {String} Row label, e.g. "Material". Escaped here.
+  - value: {String} Row value (typically a product metafield). Pass it pre-filtered
+      (e.g. `... | escape` for plain text, `... | newline_to_br` for multi-line) — it is
+      rendered as-is so the caller controls formatting.
+
+  Usage:
+  {% render 'spec-row', label: 'Material', value: product.metafields.custom.material.value | escape %}
+{%- endcomment -%}
+{%- if value != blank -%}
+  <div class="spec-row">
+    <dt class="spec-row__label">{{ label | escape }}</dt>
+    <dd class="spec-row__value">{{ value }}</dd>
+  </div>
+{%- endif -%}

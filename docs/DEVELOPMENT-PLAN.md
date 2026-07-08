@@ -31,16 +31,21 @@ custom element.
 - [ ] User review of both docs
 - **Done when:** both docs exist and the user confirms they're accurate.
 
-### Phase 3 — Build the section files ⬜ TODO
-- [ ] `sections/product-specifications.liquid` — schema (heading, 3 tab labels, show-icons
+### Phase 3 — Build the section files ✅ DONE (pending PR merge)
+- [x] `sections/product-specifications.liquid` — schema (heading, 3 tab labels, show-icons
       checkbox, color_scheme, padding, `presets`, `enabled_on: product`) + tab/panel markup
-- [ ] `snippets/spec-row.liquid` — reusable label/value row, renders nothing when blank
-- [ ] `assets/product-specifications.js` — `<spec-tabs>` custom element (click + keyboard,
+- [x] `snippets/spec-row.liquid` — reusable label/value row, renders nothing when blank
+- [x] `assets/product-specifications.js` — `<spec-tabs>` custom element (click + keyboard,
       ARIA)
-- [ ] `assets/section-product-specifications.css` — scoped static styles
-- [ ] Register section in `templates/product.json` (`sections` + `order`)
-- **Done when:** files exist, `shopify theme check` is clean, section appears on the product
+- [x] `assets/section-product-specifications.css` — scoped static styles
+- [x] Register section in `templates/product.json` (`sections` + `order`)
+- **Done when:** files exist, `shopify theme check` clean, section appears on the product
   page (empty state OK before metafields exist).
+- **Notes:** built on branch `feat/product-specifications-section` → PR to `master`.
+  `theme check` shows no real offenses on our files (the `ValidSchema` errors are a
+  network/tooling artifact affecting all Dawn sections; `OrphanedSnippet` on `spec-row` is a
+  false positive — it is rendered by the section). JSON of `product.json` and the section
+  schema validated independently.
 
 ### Phase 4 — Metafields (Admin, user-guided) ⬜ TODO
 - [ ] Create product metafield definitions (namespace `custom`): `material`, `dimensions`,
@@ -66,6 +71,20 @@ custom element.
 
 ## Changelog
 _(newest first)_
+
+### 2026-07-09 — Phase 3: build the Product specifications section
+- Added `sections/product-specifications.liquid`: tabbed (Specifications / Care / Warranty)
+  product-page section reading `product.metafields.custom.*`, with 11 Theme Editor settings
+  (heading, 3 tab labels, show-icons, color scheme, padding), `presets`, and
+  `enabled_on: {templates:["product"]}`. Empty tabs/rows omitted; editor-only hint when no
+  metafields are set.
+- Added `snippets/spec-row.liquid`: reusable `<dt>/<dd>` row that renders nothing when blank.
+- Added `assets/product-specifications.js`: `<spec-tabs>` custom element — WAI-ARIA tabs
+  (click + Arrow/Home/End keyboard, roving tabindex), re-inits on `shopify:section:load`.
+- Added `assets/section-product-specifications.css`: scoped styles using Dawn color-scheme
+  CSS variables; responsive row layout.
+- Registered the section in `templates/product.json` (after `main`).
+- Work on branch `feat/product-specifications-section`; opened PR to `master`.
 
 ### 2026-07-09 — Phase 2: documentation scaffolding
 - Added `CLAUDE.md` (project context: task, dev env, store, conventions, feature, working

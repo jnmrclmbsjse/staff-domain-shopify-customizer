@@ -1,0 +1,270 @@
+{{ 'section-product-specifications.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-specifications.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  # Pull custom product data from metafields (guarded so missing values simply disappear).
+  assign material = product.metafields.custom.material.value
+  assign dimensions = product.metafields.custom.dimensions.value
+  assign weight = product.metafields.custom.weight.value
+  assign care = product.metafields.custom.care_instructions.value
+  assign warranty = product.metafields.custom.warranty.value
+
+  assign has_specs = false
+  if material != blank or dimensions != blank or weight != blank
+    assign has_specs = true
+  endif
+
+  assign has_care = false
+  if care != blank
+    assign has_care = true
+  endif
+
+  assign has_warranty = false
+  if warranty != blank
+    assign has_warranty = true
+  endif
+
+  assign has_any = false
+  if has_specs or has_care or has_warranty
+    assign has_any = true
+  endif
+
+  # The first non-empty tab is the active one on load.
+  assign active_tab = ''
+  if has_specs
+    assign active_tab = 'specs'
+  elsif has_care
+    assign active_tab = 'care'
+  elsif has_warranty
+    assign active_tab = 'warranty'
+  endif
+-%}
+
+{%- if has_any -%}
+  <div class="product-specifications color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-specifications__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      <spec-tabs class="spec-tabs">
+        <div
+          class="spec-tabs__tablist"
+          role="tablist"
+          aria-label="{{ section.settings.heading | default: 'Product specifications' | escape }}"
+        >
+          {%- if has_specs -%}
+            <button
+              class="spec-tabs__tab"
+              type="button"
+              role="tab"
+              id="tab-specs-{{ section.id }}"
+              aria-controls="panel-specs-{{ section.id }}"
+              aria-selected="{% if active_tab == 'specs' %}true{% else %}false{% endif %}"
+              tabindex="{% if active_tab == 'specs' %}0{% else %}-1{% endif %}"
+            >
+              {%- if section.settings.show_icons -%}
+                <span class="spec-tabs__tab-icon" aria-hidden="true">
+                  {{- 'icon-clipboard.svg' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+              <span class="spec-tabs__tab-label">{{ section.settings.specs_label | escape }}</span>
+            </button>
+          {%- endif -%}
+
+          {%- if has_care -%}
+            <button
+              class="spec-tabs__tab"
+              type="button"
+              role="tab"
+              id="tab-care-{{ section.id }}"
+              aria-controls="panel-care-{{ section.id }}"
+              aria-selected="{% if active_tab == 'care' %}true{% else %}false{% endif %}"
+              tabindex="{% if active_tab == 'care' %}0{% else %}-1{% endif %}"
+            >
+              {%- if section.settings.show_icons -%}
+                <span class="spec-tabs__tab-icon" aria-hidden="true">
+                  {{- 'icon-dryer.svg' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+              <span class="spec-tabs__tab-label">{{ section.settings.care_label | escape }}</span>
+            </button>
+          {%- endif -%}
+
+          {%- if has_warranty -%}
+            <button
+              class="spec-tabs__tab"
+              type="button"
+              role="tab"
+              id="tab-warranty-{{ section.id }}"
+              aria-controls="panel-warranty-{{ section.id }}"
+              aria-selected="{% if active_tab == 'warranty' %}true{% else %}false{% endif %}"
+              tabindex="{% if active_tab == 'warranty' %}0{% else %}-1{% endif %}"
+            >
+              {%- if section.settings.show_icons -%}
+                <span class="spec-tabs__tab-icon" aria-hidden="true">
+                  {{- 'icon-check-mark.svg' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+              <span class="spec-tabs__tab-label">{{ section.settings.warranty_label | escape }}</span>
+            </button>
+          {%- endif -%}
+        </div>
+
+        {%- if has_specs -%}
+          <div
+            class="spec-tabs__panel"
+            role="tabpanel"
+            id="panel-specs-{{ section.id }}"
+            aria-labelledby="tab-specs-{{ section.id }}"
+            {% unless active_tab == 'specs' %}hidden{% endunless %}
+          >
+            <dl class="spec-rows">
+              {% render 'spec-row', label: 'Material', value: material | escape %}
+              {% render 'spec-row', label: 'Dimensions', value: dimensions | escape %}
+              {% render 'spec-row', label: 'Weight', value: weight | escape %}
+            </dl>
+          </div>
+        {%- endif -%}
+
+        {%- if has_care -%}
+          <div
+            class="spec-tabs__panel"
+            role="tabpanel"
+            id="panel-care-{{ section.id }}"
+            aria-labelledby="tab-care-{{ section.id }}"
+            {% unless active_tab == 'care' %}hidden{% endunless %}
+          >
+            <div class="spec-tabs__prose rte">{{ care | newline_to_br }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if has_warranty -%}
+          <div
+            class="spec-tabs__panel"
+            role="tabpanel"
+            id="panel-warranty-{{ section.id }}"
+            aria-labelledby="tab-warranty-{{ section.id }}"
+            {% unless active_tab == 'warranty' %}hidden{% endunless %}
+          >
+            <div class="spec-tabs__prose rte">{{ warranty | newline_to_br }}</div>
+          </div>
+        {%- endif -%}
+      </spec-tabs>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  {%- comment -%} Editor-only hint so merchants know how to populate the section. {%- endcomment -%}
+  <div class="product-specifications color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-specifications__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <p class="product-specifications__empty">
+        Add product metafields under the <code>custom</code> namespace (material, dimensions,
+        weight, care_instructions, warranty) to populate this section. This message is only
+        visible in the theme editor.
+      </p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product specifications",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Specifications & Care"
+    },
+    {
+      "type": "header",
+      "content": "Tab labels"
+    },
+    {
+      "type": "text",
+      "id": "specs_label",
+      "label": "Specifications tab label",
+      "default": "Specifications"
+    },
+    {
+      "type": "text",
+      "id": "care_label",
+      "label": "Care tab label",
+      "default": "Care"
+    },
+    {
+      "type": "text",
+      "id": "warranty_label",
+      "label": "Warranty tab label",
+      "default": "Warranty"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icons",
+      "label": "Show tab icons",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product specifications"
+    }
+  ]
+}
+{% endschema %}
