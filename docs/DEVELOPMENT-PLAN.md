@@ -47,11 +47,13 @@ custom element.
   false positive — it is rendered by the section). JSON of `product.json` and the section
   schema validated independently.
 
-### Phase 4 — Metafields (Admin, user-guided) ⬜ TODO
+### Phase 4 — Metafields (Admin, user-guided) ⏳ IN PROGRESS
 - [ ] Create product metafield definitions (namespace `custom`): `material`, `dimensions`,
       `weight` (single-line text), `care_instructions` (multi-line text), `warranty`
       (single-line text)
 - [ ] Set sample values on 1–2 test products
+- **Reference:** exact keys, types, and sample values are documented in
+  [`docs/METAFIELDS.md`](METAFIELDS.md).
 - **Done when:** a test product has metafield values and the section renders them.
 
 ### Phase 5 — Verify end-to-end ⬜ TODO
