@@ -1,0 +1,82 @@
+# DEVELOPMENT-PLAN.md
+
+Living checklist + reference for building Task B. **Keep this up to date at the end of every
+phase**, and add a Changelog entry. This lets future sessions regain context cheaply.
+Project context lives in `CLAUDE.md`; task brief in `README.md`.
+
+## Goal
+Customize Dawn on a dev store to deliver: a Theme-Editor-configurable **section** (≥2
+settings), a **metafield** showing custom product data, one piece of **vanilla-JS**
+interactivity, and clean, reusable Liquid.
+
+## Feature
+**Product Specifications & Care** section for the product page — renders product metafields
+grouped into **tabs** (Specifications / Care / Warranty) with a vanilla-JS `<spec-tabs>`
+custom element.
+
+## Phase checklist
+
+### Phase 1 — Store setup & dev environment ✅ DONE
+- [x] Install Shopify CLI (v3.94.3)
+- [x] Create Shopify Partner account + free dev store `staff-domain-assessment.myshopify.com`
+- [x] Store created with generated test data (test products available)
+- [x] Place clean official Dawn at repo root
+- [x] Authenticate CLI + run `shopify theme dev` → Dawn preview loads at localhost:9292,
+      product pages work
+- **Done when:** live localhost preview shows Dawn and a product page renders. ✅
+
+### Phase 2 — Documentation scaffolding ⏳ IN PROGRESS
+- [x] Create `CLAUDE.md` (durable project context)
+- [x] Create `docs/DEVELOPMENT-PLAN.md` (this file)
+- [ ] User review of both docs
+- **Done when:** both docs exist and the user confirms they're accurate.
+
+### Phase 3 — Build the section files ⬜ TODO
+- [ ] `sections/product-specifications.liquid` — schema (heading, 3 tab labels, show-icons
+      checkbox, color_scheme, padding, `presets`, `enabled_on: product`) + tab/panel markup
+- [ ] `snippets/spec-row.liquid` — reusable label/value row, renders nothing when blank
+- [ ] `assets/product-specifications.js` — `<spec-tabs>` custom element (click + keyboard,
+      ARIA)
+- [ ] `assets/section-product-specifications.css` — scoped static styles
+- [ ] Register section in `templates/product.json` (`sections` + `order`)
+- **Done when:** files exist, `shopify theme check` is clean, section appears on the product
+  page (empty state OK before metafields exist).
+
+### Phase 4 — Metafields (Admin, user-guided) ⬜ TODO
+- [ ] Create product metafield definitions (namespace `custom`): `material`, `dimensions`,
+      `weight` (single-line text), `care_instructions` (multi-line text), `warranty`
+      (single-line text)
+- [ ] Set sample values on 1–2 test products
+- **Done when:** a test product has metafield values and the section renders them.
+
+### Phase 5 — Verify end-to-end ⬜ TODO
+- [ ] Product page shows heading + tabs with correct metafield data
+- [ ] Tab switching works via click and keyboard (Arrow/Home/End); ARIA updates
+- [ ] Theme Editor: heading, tab labels, show-icons, color scheme, padding all update live;
+      section offered only on product templates
+- [ ] Blank-metafield product → empty rows/tabs omitted cleanly
+- **Done when:** all the above pass.
+
+### Phase 6 — Finalize ⬜ TODO
+- [ ] Update `README.md` with run instructions + preview link
+- [ ] Push unpublished theme (`shopify theme push --unpublished`) → grab shareable preview
+      link
+- [ ] Git commit the theme + docs
+- **Done when:** repo committed and a shareable preview link exists.
+
+## Changelog
+_(newest first)_
+
+### 2026-07-09 — Phase 2: documentation scaffolding
+- Added `CLAUDE.md` (project context: task, dev env, store, conventions, feature, working
+  style) and `docs/DEVELOPMENT-PLAN.md` (this checklist + changelog).
+- Confirmed concept: "Product Specifications & Care" tabbed, metafield-driven section.
+
+### 2026-07-09 — Phase 1: setup complete
+- Installed Shopify CLI v3.94.3.
+- Created Partner account + free dev store `staff-domain-assessment.myshopify.com` with
+  generated test data.
+- Pulled clean official Dawn to repo root (discarded Dawn's nested `.git` and README; kept
+  assessment `README.md` / `STEPS-WITH-CLAUDE.md`).
+- Authenticated CLI; `shopify theme dev` serves Dawn at localhost:9292; product pages work.
+- Decided: no Docker (Shopify is server-side); theme files at repo root.
